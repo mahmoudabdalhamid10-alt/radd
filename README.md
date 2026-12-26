@@ -12,6 +12,8 @@ loads. The model is 90 KB of weights, and every prediction happens in the tab.
 
 Live demo: https://mahmoudabdalhamid10-alt.github.io/radd/
 
+![Radd drafting an Egyptian-Arabic reply in the browser: the message type, the confidence, the reply built from the shop's policy, and the shop panel](docs/screenshot.png)
+
 ## What it does
 
 1. The seller picks their business type (10 verticals: clothes, electronics, pharmacy, furniture,
@@ -72,16 +74,38 @@ item vs warranty — which is exactly why the app escalates those to a human ins
   done during ForgeHacks.
 - Ten verticals and twelve intents cover a lot of Egyptian shop DMs, not all of them.
 
+## What is in this repo
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole app. Open it in a browser; no build step and no server. |
+| `app.js` | The app source. `index.html` is the built version, with `app.js` and `model.json` inlined. |
+| `model.json` | The trained model: vocabulary, weights and reply templates, about 90 KB. |
+
+The training script and the corpus are not in this repository yet. `model.json` is the trained
+artifact the demo loads, and every prediction runs from it inside the tab. Opening the training
+pipeline is the next step, and it is the first thing funding would pay for.
+
 ## Run it
 
 ```bash
-open index.html          # that is the whole app; no build step, no server
-python3 train.py         # rebuild model.json from dm_corpus.json (needs numpy + scikit-learn)
-python3 build.py         # re-inline app.js + model.json into dist/index.html
+git clone https://github.com/mahmoudabdalhamid10-alt/radd
+open index.html          # or double-click the file. That is the whole app.
 ```
+
+To serve it over HTTP instead: `python3 -m http.server 8000`, then open http://localhost:8000.
+
+## Check the no-network claim yourself
+
+Open DevTools, go to the Network tab, reload the page, then use the app. Nothing is requested after
+the page loads. Turn on offline mode and it keeps working with the network cut.
 
 ## Built with
 
 Code written with an AI assistant (Claude) under the author's direction, which ForgeHacks allows;
 the dataset, the intent set, the reply templates and the product decisions are the author's.
 MIT licensed.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
