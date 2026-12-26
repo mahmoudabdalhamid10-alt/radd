@@ -40,8 +40,8 @@ Live demo: https://mahmoudabdalhamid10-alt.github.io/radd/
 | Reply | 3 hand-written Egyptian-Arabic templates per intent from a reply library, `{name}` / `{order}` / `{fact}` slots filled from the shop profile |
 | Gate | confidence < 0.45 or a money intent → "a human should look at this" |
 
-`train.py` builds `model.json` from `dm_corpus.json`; `build.py` inlines `app.js` and `model.json` into a
-single self-contained `index.html`. Nothing else is needed to run it.
+`model.json` is the trained artifact, built once from the hand-written corpus. The training script and the
+corpus are not in this repository yet; the model is. Nothing else is needed to run the app.
 
 ## Results
 
@@ -78,8 +78,8 @@ item vs warranty — which is exactly why the app escalates those to a human ins
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole app. Open it in a browser; no build step and no server. |
-| `app.js` | The app source. `index.html` is the built version, with `app.js` and `model.json` inlined. |
+| `index.html` | The app shell. It loads `app.js` and `model.json` from the same folder, so serve the folder over HTTP (see [Run it](#run-it)). |
+| `app.js` | The app source that `index.html` loads. |
 | `model.json` | The trained model: vocabulary, weights and reply templates, about 90 KB. |
 
 The training script and the corpus are not in this repository yet. `model.json` is the trained
@@ -90,10 +90,12 @@ pipeline is the next step, and it is the first thing funding would pay for.
 
 ```bash
 git clone https://github.com/mahmoudabdalhamid10-alt/radd
-open index.html          # or double-click the file. That is the whole app.
+cd radd
+python3 -m http.server 8000
 ```
 
-To serve it over HTTP instead: `python3 -m http.server 8000`, then open http://localhost:8000.
+Then open http://localhost:8000. Serve the folder rather than opening `index.html` from disk: the page
+loads `app.js` and `model.json` from the same folder, and browsers block that on `file://`.
 
 ## Check the no-network claim yourself
 
